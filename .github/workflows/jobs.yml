@@ -2,7 +2,7 @@ name: Jobs Tests
 on: push
 
 jobs:
-  validate html file:
+  validate-html-file:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -11,7 +11,7 @@ jobs:
       - name: Validate html file
         run: test -f index.html
 
-  validate css file:
+  validate-css-file:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +20,7 @@ jobs:
       - name: Validate css file
         run: test -f style.css
 
-  validate js file:
+  validate-js-file:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,7 +29,7 @@ jobs:
       - name: Validate js file
         run: test -f script.js
 
-  validate code:
+  validate-code:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
