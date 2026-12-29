@@ -30,6 +30,7 @@ jobs:
         run: test -f script.js
 
   validate-code:
+    needs: [validate-html-file, validate-css-file, validate-js-file]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
