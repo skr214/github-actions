@@ -1,0 +1,45 @@
+name: Jobs Tests
+on: push
+
+jobs:
+  validate html file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate html file
+        run: test -f index.html
+
+  validate css file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate css file
+        run: test -f style.css
+
+  validate js file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate js file
+        run: test -f script.js
+
+  validate code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate html code
+        run: npx htmlhint index.html
+
+      - name: Validate css code
+        run: npx stylelint style.css
+
+      - name: Validate js code
+        run: node --check script.js
