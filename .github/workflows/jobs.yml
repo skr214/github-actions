@@ -35,14 +35,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate html code
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate HTML code
         run: npx htmlhint index.html
 
-      - name: Configure stylelint
-        run: npm install --save-dev stylelint stylelint-config-standard
+      - name: Install Stylelint
+        run: npm install --no-save stylelint stylelint-config-standard
 
-      - name: Validate css code
+      - name: Validate CSS code
         run: npx stylelint style.css
 
-      - name: Validate js code
+      - name: Validate JS code
         run: node --check script.js
