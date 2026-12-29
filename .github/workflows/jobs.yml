@@ -38,6 +38,9 @@ jobs:
       - name: Validate html code
         run: npx htmlhint index.html
 
+      - name: Configure stylelint
+        run: npm install --save-dev stylelint stylelint-config-standard
+
       - name: Validate css code
         run: npx stylelint style.css
 
